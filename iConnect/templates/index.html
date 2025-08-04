@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+    <title>KPMB iConnect</title>
+    {% load static %}
+    <style>
+        body {
+            background-image: url('{% static "home1.png" %}');
+            height: 400px;
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-color: #ffffff; 
+            font-family: Arial, sans-serif;
+            margin: 0;
+            color: white; 
+            padding-top: 15%;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+            z-index: 1000;
+            transition: background-color 0.3s; 
+        }
+
+        nav {
+            display: flex;
+            margin-right: 30px;
+            justify-content: center; 
+            font-size: 18px;
+            margin-left: auto; 
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            margin: 0 10px;
+            color: black; 
+            text-decoration: none;
+            padding: 10px 20px;
+            display: block;
+        }
+
+        nav ul li a:hover {
+			background-color: rgba(0, 0, 0, 0.1);
+			border-radius: 50px;
+            cursor: pointer;
+            height: max-content;
+		}
+
+        .logoimg {
+            width: 10%;
+            height: 120px;
+            display: inline-block; 
+        }
+
+        .kpmb-logo {
+            width: 14%; 
+            height: 60px; 
+            margin-left: 60px; 
+        }
+
+        .welcome-heading {
+            margin-left: 8%;
+            color: rgb(0, 0, 0);
+            font-family: Lucida Calligraphy;
+            font-size: 30px; 
+            text-align: left;
+            margin-bottom: 5px; 
+        }
+
+        .motto {
+            margin-left: 8%;
+            color: rgb(69, 69, 69);
+            font-family: 'Dancing Script', cursive;
+            font-size: 30px; 
+            text-align: left; 
+            margin-top: 0;
+        }
+
+        .main-title {
+            color: rgb(0, 0, 0);
+            font-family: Georgia Pro Cond Black;
+            font-size: 70px; 
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-left: 8%;
+            text-align: left; 
+            margin-top: 0;
+            margin-bottom: 5px;
+        }
+
+        #blue {
+            color: rgb(26, 31, 157);
+        }
+
+        .button {
+            padding: 10px 20px;
+            background: linear-gradient(to right, #B3CEE5, #A3C4E5, #92B3E5, #81A1E5, #615ce0, #5439d6);
+            border: none; 
+            border-radius: 50px; 
+            color: white; 
+            cursor: pointer; 
+            font-size: 16px; 
+            transition: background 0.3s, transform 0.2s; 
+            text-decoration: none; 
+            display: inline-block; 
+            height: max-content;
+        }
+
+        .button:hover {
+            background: linear-gradient(to left, #B3CEE5, #A3C4E5, #92B3E5, #81A1E5, #615ce0, #5439d6); 
+            transform: scale(1.05);
+        }
+
+        .option {
+            color: #000000;
+        }
+
+        .login-button{
+			margin-left: 8%;
+		}
+
+        h3 {
+            margin: 10px 0; 
+            color: #333; 
+        }
+
+        .footer {
+            background: linear-gradient(145deg, #ffffff, #c9d6e3, #a8cdf5);
+            color: #000000;
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            margin-top: 200px; 
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer img {
+            width: 30px; 
+        }
+
+        .footer img.footerkpmb-logo{
+            width: 200px; 
+            height: 80px; 
+            margin-bottom: 5%;
+        }
+
+        .footer img.footerlogoimg{
+            width: 150px;
+            height: 130px;
+            display: inline-block; 
+        }
+
+        .footer-content h4 {
+			text-decoration: underline;
+        }
+
+        .footer-content li {
+            margin-bottom: 5px;
+			list-style: none;
+			font-size: 15px;
+        }
+
+        .footer-content li a {
+            color: rgb(0, 0, 0);
+            display: block;
+			transition: all .40s ease;
+			text-decoration: none;
+        }
+
+        .footer-content li a:hover {
+            transform: translateY(-3px) translateX(-5px);
+        }
+
+        .footer-content p {
+			line-height: 15px;
+			margin: 0;
+			font-size: 15px;
+		}
+
+        .footer-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+		.footer-bottom {
+	        text-align: center;
+	        padding: 5px 0;
+	        font-size: 12px;
+	        width: 100%;
+	    }
+
+	    .photo {
+	    	display: flex;
+	    	align-items: center;
+	    	justify-content: center;
+	    	list-style-type: none;
+	    }
+
+	    .photo .icon{
+		    width: 20px; 
+		    height: 20px; 
+		    margin-right: 5px;
+		}
+
+		.photo a img {
+		    width: 25px;
+		    height: 25px;
+		    margin-right: 5px;
+		}
+
+	    hr {
+	    	width: 80%;
+            height: 1px;
+            background-color: darkgray;
+            border: none;
+	    }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <img class="logoimg kpmb-logo" s<rc="{% static 'kpmb.png' %}" alt="logo">
+        <img class="logoimg" src="{% static 'logo.png' %}" alt="logo">
+
+        <nav>
+            <ul>
+                <li><a href="#scroll">Contact Us</a></li>
+                <li>
+                    <select class="button" id="joinselect">
+                        <option value="" disabled selected>Login</option>
+                        <option value="organizer" class="option">Login Organizer</option>
+                        <option value="participant" class="option">Login Participant</option>
+                    </select>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <h3 class="welcome-heading"> Welcome To...</h3>
+	<h1 class="main-title">KPMB<span id="blue"> iConnect!</span></h1>
+    <h4 class="motto">"Where Connections Shape the Future"</h4>
+
+    <a href="{% url 'login_organizer' %}" class="button login-button">Login Organizer!</a><br><br>
+    <a href="{% url 'login_participant' %}" class="button login-button">Login Participant!</a>
+    
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="{% static 'kpmb.png' %}" alt="KPMB Logo" class="footerkpmb-logo">
+            <img src="{% static 'logo2.0.png' %}" alt="iConnect Logo" class="footerlogoimg">
+            <p>"Where Connections Shape the Future"</p>
+            
+            <div class="photo">
+                <a href="https://www.instagram.com/" class="socials">
+                    <img src="{% static 'insta.png' %}" alt="Instagram Icon">
+                </a>
+                <a href="https://www.facebook.com/" class="socials">
+                    <img src="{%  static 'facebook.png' %}" alt="Facebook Icon">
+                </a>
+                <a href="https://www.tiktok.com/" class="socials">
+                    <img src="{% static 'tiktok.png' %}" alt="Tiktok Icon">
+                </a>
+                <a href="https://x.com/" class="socials">
+                    <img src="{% static 'twitter.png' %}" alt="Twitter Icon">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-content" id="scroll">
+            <h4>Contact Us</h4>
+            <ul>
+                <li class="photo">
+                    <img src="{% static 'phone.png' %}" alt="Phone Icon" class="icon">+60 3-2032 2388
+                </li>
+                <li class="photo">
+                    <img src="{% static 'map.png' %}" alt="Map Icon" class="icon">Kolej Profesional MARA Beranang,<br>
+                    Lot 2333 Jalan Kajang Seremban,<br>
+                    43700 Beranang, Selangor, Malaysia
+                </li>
+                <li class="photo">
+                    <img src="{% static 'mail.png' %}" alt="Mail Icon" class="icon">iConnectKPMB@gmail.com
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-bottom">
+            <hr>
+            <p>Copyright &copy; 2024 KPMB iConnect - All Rights Reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.getElementById('joinselect').addEventListener('change', function() {
+            var selectedValue = this.value;
+
+            if (selectedValue === 'organizer') {
+                window.location.href = '{% url "login_organizer" %}'; 
+            } else if (selectedValue === 'participant') {
+                window.location.href = '{% url "login_participant" %}';  
+            }
+        });
+    </script>
+</body>
+</html>

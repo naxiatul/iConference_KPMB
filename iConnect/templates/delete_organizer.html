@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css" rel="stylesheet">
+
+    <title>KPMB iConference - Delete Organizer</title>
+    {% load static %}
+    <style>
+		body {
+            background-image: url('{% static "background.png" %}');
+            height: 400px;
+            background-position: center; 
+            background-repeat: no-repeat;
+            background-size: cover;
+            background-color: #ffffff; 
+            margin: 0;
+            font-family: Arial, sans-serif;
+            color: white;
+			padding-top: 13%; 
+            display: flex;
+			flex-direction: column;
+			justify-content: space-between;
+			align-items: center;
+        }
+
+        header {
+            display: flex;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: white; 
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2); 
+            z-index: 1000;
+        }
+
+        nav {
+            display: flex;
+			margin-right: 20px;
+            justify-content: center; 
+            font-size: 18px;
+            margin-left: auto; 
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+        }
+
+        nav ul li a {
+            margin: 0 10px;
+            color: black; 
+            text-decoration: none;
+            padding: 10px 10px;
+            display: block;
+        }
+
+        nav ul li a:hover {
+			background-color: rgba(0, 0, 0, 0.1);
+			border-radius: 50px;
+            cursor: pointer;
+            height: max-content;
+		}
+
+        nav ul li a.underline {
+            position: relative;
+            color: #8B0000;
+            font-weight: bold;
+        }
+
+        nav ul li a.underline::after {
+            content: '';
+            display: block;
+            width: 60%;
+            height: 2px;
+            background-color: #8B0000; 
+            margin: 5px auto 0 auto; 
+            transition: width 0.3s ease;
+        }
+
+		.logoimg {
+			width: 10%;
+            height: 120px;
+            display: inline-block; 
+		}
+
+		.kpmb-logo {
+			width: 14%; 
+            height: 60px; 
+            margin-left: 60px; 
+		}
+
+        .user-icon-container {
+            position: relative; 
+            display: inline-block;
+            margin-right: 40px; 
+        }
+
+        .user-icon {
+            font-size: 40px; 
+            color: #007bff;  
+            transition: color 0.3s; 
+            cursor: pointer;
+        }
+
+        .dropdown-content {
+            display: none; 
+            position: absolute; 
+            left: 50%; 
+            transform: translateX(-50%);
+            background-color: white; 
+            min-width: 100px; 
+            box-shadow: 0px 8px 16px rgba(0, 0, 0, 0.2); 
+            z-index: 999; 
+            border-radius: 4px;
+            margin-top: 10px; 
+        }
+
+        .dropdown-content a {
+            color: black; 
+            padding: 12px 16px;
+            text-decoration: none; 
+            display: block; 
+            transition: background 0.3s; 
+        }
+
+        .dropdown-content a:hover {
+            background-color: #f1f1f1; 
+        }
+
+        .button {
+			padding: 10px 20px;
+			background: linear-gradient(to right, #B3CEE5, #A3C4E5, #92B3E5, #81A1E5, #615ce0, #5439d6);
+			border: none; 
+			border-radius: 50px; 
+			color: white; 
+			cursor: pointer; 
+			font-size: 16px; 
+			transition: background 0.3s, transform 0.2s; 
+			text-decoration: none; 
+			display: inline-block; 
+            height: max-content;
+		}
+
+		.button:hover{
+			background: linear-gradient(to left, #B3CEE5, #A3C4E5, #92B3E5, #81A1E5, #615ce0, #5439d6); 
+			transform: scale(1.05);
+		}
+
+		.new-button {
+            width: 100%;
+		}
+
+		.form-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 20px; 
+        }
+
+        .form-group {
+            flex-basis: 48%; 
+            margin-bottom: 15px;
+        }
+
+		.delete-container {
+			background-color: rgba(255, 255, 255, 0.9); 
+            border: 1px solid #dbdbdb;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            text-align: center;
+            width: 50%;
+		}
+
+        .delete-container h1 {
+            font-family: 'Lucida Calligraphy', cursive;
+            font-size: 35px;
+            color: #333;
+            margin-bottom: 40px;
+            margin-top: auto;
+        }
+
+		.delete-form { 
+			background-color: rgba(255, 255, 255, 0.9); 
+			padding: 20px; 
+			border-radius: 10px; 
+			box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2); 
+			max-width: 800px; 
+			margin: 20px auto; 
+		}
+
+		h3 {
+			margin: 10px 0;
+            color: #333;
+            text-align: left; 
+		}
+
+		.form-input {
+			width: 100%;
+            padding: 10px;
+            margin-bottom: 15px;
+            border: 1px solid #dbdbdb;
+            background-color: #cacaca;
+            border-radius: 5px;
+            font-size: 16px;
+            box-sizing: border-box;
+		}
+
+        .modal {
+			display: none; 
+			position: fixed; 
+			left: 0;
+			top: 0;
+			width: 100%; 
+			height: 100%; 
+			justify-content: center;
+			align-items: center;
+            z-index: 1000;
+			}
+
+		.modal-content {
+            position: relative;
+			margin-top: -15%;
+			background-color: #fff;
+			padding: 20px;
+			border-radius: 10px;
+			box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+			text-align: center;
+            z-index: 1000;
+			width: 30%;
+			height: auto;
+		}
+
+		.modal-content h2 {
+			margin-top: 0;
+			font-size: 24px;
+			color: #000;
+		}
+
+		.modal-content p {
+			font-size: 16px;
+			margin-bottom: 20px;
+			color: #000;
+		}
+
+        .modal-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.5);
+            z-index: 999;
+        }
+
+		hr{
+			width: 80%;
+            height: 1px;
+            background-color: #dbdbdb;
+            border: none;
+        }
+
+        .footer {
+            background: linear-gradient(145deg, #ffffff, #c9d6e3, #a8cdf5);
+            color: #000000;
+            display: flex;
+            justify-content: space-evenly;
+            flex-wrap: wrap;
+            margin-top: 200px; 
+            width: 100%; 
+            box-sizing: border-box;
+        }
+
+        .footer-content {
+            text-align: center;
+        }
+
+        .footer img {
+            width: 30px; 
+        }
+
+        .footer img.footerkpmb-logo{
+            width: 200px; 
+            height: 80px; 
+            margin-bottom: 5%;
+        }
+
+        .footer img.footerlogoimg{
+            width: 150px;
+            height: 130px;
+            display: inline-block; 
+        }
+
+        .footer-content h4 {
+			text-decoration: underline;
+        }
+
+        .footer-content li {
+            margin-bottom: 5px;
+			list-style: none;
+			font-size: 15px;
+        }
+
+        .footer-content li a {
+            color: rgb(0, 0, 0);
+            display: block;
+			transition: all .40s ease;
+			text-decoration: none;
+        }
+
+        .footer-content li a:hover {
+            transform: translateY(-3px) translateX(-5px);
+        }
+
+        .footer-content p {
+			line-height: 15px;
+			margin: 0;
+			font-size: 15px;
+		}
+
+        .footer-content ul {
+            list-style: none;
+            padding: 0;
+        }
+
+		.footer-bottom {
+	        text-align: center;
+	        padding: 15px 0;
+	        font-size: 12px;
+	        width: 100%;
+	    }
+
+	    .photo {
+	    	display: flex;
+	    	align-items: center;
+	    	justify-content: center;
+	    	list-style-type: none;
+	    }
+
+	    .photo .icon{
+		    width: 20px; 
+		    height: 20px; 
+		    margin-right: 5px;
+		}
+
+		.photo a img {
+		    width: 25px;
+		    height: 25px;
+		    margin-right: 5px;
+		}
+
+	    .footer-bottom hr {
+	    	width: 80%;
+            height: 1px;
+            background-color: darkgray;
+            border: none;
+	    }
+	</style>
+</head>
+<body>
+    <header>
+		<img class="logoimg kpmb-logo" src="{% static 'kpmb.png' %}" alt="logo">
+        <img class="logoimg" src="{% static 'logo.png' %}" alt="logo">
+
+        <nav>
+            <ul>
+                <li><a href="{% url 'home2' %}">Home</a></li>
+                <li><a href="{% url 'organizer' %}"  class="underline">Organizer</a></li>
+                <li><a href="{% url 'room' %}">Room</a></li>
+                <li><a href="{% url 'display_user' %}">Participant</a></li>
+                <li><a href="{% url 'iConference' %}">iConference</a></li>
+                <li><a href="{% url 'display_speaker' %}">Speaker</a></li>
+                <li><a href="{% url 'display_booking' %}">Booking</a></li>
+            </ul>
+        </nav>
+
+        <div class="user-icon-container">
+            <i class="fa fa-user-circle user-icon" aria-hidden="true"></i>
+            <div class="dropdown-content">
+                <a href="#" id="logoutButton">Log Out</a>
+            </div>
+        </div>
+
+        <div id="logoutModal" class="modal">
+            <div class="modal-overlay"></div>
+            <div class="modal-content">
+                <h2>Attention</h2>
+                <hr>
+                <p>Are you sure you want to Logout?</p> 
+                <button id="confirmLogout" class="button">OK</button>
+                <button id="cancelLogout" class="button">Cancel</button>
+            </div>
+        </div>
+    </header>
+
+    <div class="delete-container">
+		<h1>Delete Organizer</h1>
+
+        <form action="deletedata_organizer/{{deletedata.organizer_id}}" method="delete" class="delete-form" id="delete-form">
+            {% csrf_token %}
+
+            <h3> Organizer ID: </h3>
+            <input type="text" name="organizer_id" value="{{deletedata.organizer_id}}" class="form-input" disabled="false"><br>
+    
+            <h3> Email: </h3>
+            <input type="text" name="organizer_email" value="{{deletedata.organizer_email}}" class="form-input"  disabled="false"><br>
+    
+            <div class="form-row">
+                <div class="form-group">
+                    <h3> Organizer Name: </h3>
+                    <input type="text" name="organizer_name" value="{{deletedata.organizer_name}}" class="form-input"  disabled="false">
+                </div>
+                <div class="form-group">
+                    <h3> Phone Number: </h3>
+                    <input type="text" name="organizer_nophone" value="{{deletedata.organizer_nophone}}" class="form-input"  disabled="false"><br>
+                </div>
+            </div>
+    
+            <h3> Organizer Address: </h3>
+            <input type="text" name="organizer_address" value="{{deletedata.organizer_address}}" class="form-input"  disabled="false"><br>
+    
+            <br>
+            <button type="submit" class="button new-button">DELETE</button>
+        </form>
+    </div>
+
+    <div id="popupModal" class="modal">
+        <div class="modal-overlay"></div>
+		<div class="modal-content">
+			<h2>Attention</h2>
+			<hr>
+			<p>Organizer Details has been Deleted.</p>
+			<button id="closeBtn" class="button">OK</button>
+		</div>
+	</div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <img src="{% static 'kpmb.png' %}" alt="KPMB Logo" class="footerkpmb-logo">
+            <img src="{% static 'logo2.0.png' %}" alt="iConnect Logo" class="footerlogoimg">
+            <p>"Where Connections Shape the Future"</p>
+            
+            <div class="photo">
+                <a href="https://www.instagram.com/" class="socials">
+                    <img src="{% static 'insta.png' %}" alt="Instagram Icon">
+                </a>
+                <a href="https://www.facebook.com/" class="socials">
+                    <img src="{%  static 'facebook.png' %}" alt="Facebook Icon">
+                </a>
+                <a href="https://www.tiktok.com/" class="socials">
+                    <img src="{% static 'tiktok.png' %}" alt="Tiktok Icon">
+                </a>
+                <a href="https://x.com/" class="socials">
+                    <img src="{% static 'twitter.png' %}" alt="Twitter Icon">
+                </a>
+            </div>
+        </div>
+
+        <div class="footer-content" id="scroll">
+            <h4>Contact Us</h4>
+            <ul>
+                <li class="photo">
+                    <img src="{% static 'phone.png' %}" alt="Phone Icon" class="icon">+60 3-2032 2388
+                </li>
+                <li class="photo">
+                    <img src="{% static 'map.png' %}" alt="Map Icon" class="icon">Kolej Profesional MARA Beranang,<br>
+                    Lot 2333 Jalan Kajang Seremban,<br>
+                    43700 Beranang, Selangor, Malaysia
+                </li>
+                <li class="photo">
+                    <img src="{% static 'mail.png' %}" alt="Mail Icon" class="icon">iConnectKPMB@gmail.com
+                </li>
+            </ul>
+        </div>
+
+        <div class="footer-content">
+			<h4>Quick Link</h4>
+			<ul>
+                <li><a href="{% url 'home2' %}">Home</a></li>
+                <li><a href="{% url 'organizer' %}">Organizer</a></li>
+                <li><a href="{% url 'room' %}">Room</a></li>
+                <li><a href="{% url 'display_user' %}">Participant</a></li>
+                <li><a href="{% url 'iConference' %}">iConference</a></li>
+                <li><a href="{% url 'display_speaker' %}">Speaker</a></li>
+                <li><a href="{% url 'display_booking' %}">Booking</a></li>
+			</ul>
+		</div>
+
+		<div class="footer-bottom">
+			<hr>
+			<p>Copyright &copy; 2024 KPMB iConnect - All Rights Reserved.</p>
+      	</div>
+	</footer>
+
+    <script>
+        document.getElementById('delete-form').addEventListener('submit', function(event) {
+            event.preventDefault(); 
+
+            var form = this;
+
+            var modal = document.getElementById("popupModal");
+            modal.style.display = "flex"; 
+
+            document.getElementById('closeBtn').onclick = function() {
+                modal.style.display = "none";
+                form.submit();
+            }
+        });
+
+        document.querySelector('.user-icon').addEventListener('click', function() {
+            var dropdown = document.querySelector('.dropdown-content');
+            dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+        });
+
+        window.addEventListener('click', function(event) {
+            if (!event.target.matches('.user-icon')) {
+                var dropdowns = document.querySelectorAll('.dropdown-content');
+                dropdowns.forEach(function(dropdown) {
+                    dropdown.style.display = 'none';
+                });
+            }
+        });
+
+        document.getElementById('logoutButton').addEventListener('click', function(event) {
+            event.preventDefault(); 
+
+            var modal = document.getElementById("logoutModal");
+            modal.style.display = "flex";
+
+            document.getElementById('confirmLogout').onclick = function() {
+                modal.style.display = "none";
+                window.location.href ='{% url "index" %}'; 
+            }
+
+            document.getElementById('cancelLogout').onclick = function() {
+                modal.style.display = "none"; 
+            }
+        });
+    </script>
+</body>
+</html>
